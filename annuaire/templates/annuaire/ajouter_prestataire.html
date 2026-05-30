@@ -1,0 +1,82 @@
+{% extends 'annuaire/base.html' %}
+
+{% block title %}Créer ma fiche - DoualaServices{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-16 md:pb-8">
+    <div class="mb-10 text-center">
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Ajouter vos services à l'annuaire</h1>
+        <p class="text-slate-500 mt-2">Présentez vos compétences, vos contacts et vos réalisations aux habitants de Douala.</p>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-100 p-6 sm:p-10 shadow-sm">
+        <form method="POST" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Nom commercial / Nom professionnel</label>
+                    {{ form.nom_professionnel }}
+                    <span class="text-[10px] text-slate-400 mt-1 block">Nom sous lequel vos clients vous connaissent.</span>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Votre cœur de métier</label>
+                    {{ form.metier }}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Quartier principal d'activité</label>
+                    {{ form.quartier }}
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Téléphone professionnel (WhatsApp de préférence)</label>
+                    {{ form.contact_telephone }}
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Description complète de vos services</label>
+                {{ form.description }}
+                <span class="text-[10px] text-slate-400 mt-1 block">Mentionnez vos qualifications, vos zones de déplacement, et vos tarifs de base.</span>
+            </div>
+
+            <div class="border-t border-slate-100 pt-6">
+                <h3 class="text-sm font-bold text-slate-900 mb-4">Photos de vos réalisations (Max 3, optionnel)</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Photo principale (Couverture de votre fiche)</label>
+                        {{ form.photo1 }}
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Photo additionnelle 1</label>
+                        {{ form.photo2 }}
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Photo additionnelle 2</label>
+                        {{ form.photo3 }}
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Photo additionnelle 4</label>
+                        {{ form.photo4 }}
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Photo additionnelle 5</label>
+                        {{ form.photo5 }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-6 flex items-center justify-end gap-3">
+                <a href="{% url 'accueil' %}" class="px-5 py-3 text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-all">
+                    Annuler
+                </a>
+                <button type="submit" class="px-6 py-3 text-sm font-bold text-white accent-gradient rounded-xl shadow-md hover:shadow-amber-500/15 transition-all">
+                    Créer et soumettre ma fiche
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends 'annuaire/base.html' %}
+
+{% block title %}Modifier ma fiche - DoualaServices{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-16 md:pb-8">
+    <div class="mb-10 text-center">
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Modifier ma fiche professionnelle</h1>
+        <p class="text-slate-500 mt-2">Gardez vos informations et vos photos de réalisations à jour.</p>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-100 p-6 sm:p-10 shadow-sm">
+        <form method="POST" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Nom commercial / Nom professionnel</label>
+                    {{ form.nom_professionnel }}
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Votre cœur de métier</label>
+                    {{ form.metier }}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Quartier principal d'activité</label>
+                    {{ form.quartier }}
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Téléphone professionnel (WhatsApp de préférence)</label>
+                    {{ form.contact_telephone }}
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Description complète de vos services</label>
+                {{ form.description }}
+            </div>
+
+            <div class="border-t border-slate-100 pt-6">
+                <h3 class="text-sm font-bold text-slate-900 mb-4">Photos de vos réalisations (Max 3, optionnel)</h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Photo principale (Couverture)</label>
+                        {% if prestataire.photo1 %}
+                            <div class="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 mb-2">
+                                <img src="{{ prestataire.photo1.url }}" class="w-full h-full object-cover">
+                            </div>
+                        {% endif %}
+                        {{ form.photo1 }}
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Photo additionnelle 1</label>
+                        {% if prestataire.photo2 %}
+                            <div class="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 mb-2">
+                                <img src="{{ prestataire.photo2.url }}" class="w-full h-full object-cover">
+                            </div>
+                        {% endif %}
+                        {{ form.photo2 }}
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Photo additionnelle 2</label>
+                        {% if prestataire.photo3 %}
+                            <div class="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 mb-2">
+                                <img src="{{ prestataire.photo3.url }}" class="w-full h-full object-cover">
+                            </div>
+                        {% endif %}
+                        {{ form.photo3 }}
+                    </div>
+
+                     <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Photo additionnelle 2</label>
+                        {% if prestataire.photo4 %}
+                            <div class="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 mb-2">
+                                <img src="{{ prestataire.photo4.url }}" class="w-full h-full object-cover">
+                            </div>
+                        {% endif %}
+                        {{ form.photo4 }}
+                    </div>
+
+                     <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Photo additionnelle 2</label>
+                        {% if prestataire.photo5 %}
+                            <div class="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 mb-2">
+                                <img src="{{ prestataire.photo5.url }}" class="w-full h-full object-cover">
+                            </div>
+                        {% endif %}
+                        {{ form.photo5 }}
+                    </div>
+                  
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Photo additionnelle 2</label>
+                        {% if prestataire.photo5 %}
+                            <div class="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 mb-2">
+                                <img src="{{ prestataire.photo5.url }}" class="w-full h-full object-cover">
+                            </div>
+                        {% endif %}
+                        {{ form.photo5 }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-6 flex items-center justify-end gap-3">
+                <a href="{% url 'detail_prestataire' prestataire.pk %}" class="px-5 py-3 text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-all">
+                    Annuler
+                </a>
+                <button type="submit" class="px-6 py-3 text-sm font-bold text-white accent-gradient rounded-xl shadow-md hover:shadow-amber-500/15 transition-all">
+                    Enregistrer les modifications
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

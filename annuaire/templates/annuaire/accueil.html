@@ -1,0 +1,142 @@
+{% extends 'annuaire/base.html' %}
+
+{% block title %}Accueil - DoualaServices{% endblock %}
+
+{% block content %}
+<div class="pb-16 md:pb-8">
+    
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-16 px-4 relative overflow-hidden shadow-inner">
+        <!-- Fond décoratif flou -->
+        <div class="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl"></div>
+        <div class="absolute -bottom-16 -right-16 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12 relative z-10">
+            <div class="max-w-xl text-center md:text-left">
+                <span class="bg-amber-500/20 text-amber-400 text-xs font-semibold tracking-widest uppercase px-3 py-1.5 rounded-full border border-amber-500/20 mb-4 inline-block">100% Camerounais & Local</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
+                    Trouvez des prestataires de confiance à <span class="text-amber-400">Douala</span>
+                </h1>
+                <p class="text-slate-300 text-lg mb-8 leading-relaxed">
+                    Annuaire intelligent, réseau social de proximité et messagerie privée instantanée pour dynamiser l'économie locale.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="{% url 'recherche' %}" class="px-6 py-3.5 rounded-xl font-bold accent-gradient hover:scale-[1.02] transition-transform text-white text-center shadow-lg shadow-amber-500/20">
+                        <i class="fa-solid fa-magnifying-glass mr-2"></i> Explorer l'annuaire
+                    </a>
+                    <a href="{% url 'fil_actualite' %}" class="px-6 py-3.5 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 transition-colors text-white text-center border border-slate-700">
+                        <i class="fa-solid fa-users mr-2"></i> Voir le Fil Social
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Statistiques / Compteurs à droite -->
+            <div class="w-full md:w-auto grid grid-cols-2 gap-4 max-w-sm">
+                <div class="glass-card/10 border border-slate-800 p-6 rounded-2xl text-center">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 text-xl mx-auto mb-3 shadow-inner">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="text-3xl font-extrabold text-white">{{ total_prestataires }}</div>
+                    <div class="text-xs text-slate-400 mt-1 font-medium">Artisans Validés</div>
+                </div>
+                <div class="glass-card/10 border border-slate-800 p-6 rounded-2xl text-center">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-xl mx-auto mb-3 shadow-inner">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="text-3xl font-extrabold text-white">{{ total_habitants }}</div>
+                    <div class="text-xs text-slate-400 mt-1 font-medium">Citoyens Inscrits</div>
+                </div>
+                <div class="glass-card/10 border border-slate-800 p-6 rounded-2xl text-center col-span-2">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-xl mx-auto mb-3 shadow-inner">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="text-3xl font-extrabold text-white">{{ total_recommandations }}</div>
+                    <div class="text-xs text-slate-400 mt-1 font-medium">Recommandations & Avis</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Prestataires Stars -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-10">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Les Mieux Notés de la Capitale</h2>
+                <p class="text-slate-500 mt-2 text-sm sm:text-base">Les artisans les plus chaleureusement recommandés par la communauté.</p>
+            </div>
+            <a href="{% url 'recherche' %}" class="mt-4 sm:mt-0 text-sm font-semibold text-amber-600 hover:text-amber-700 flex items-center gap-1">
+                Tout voir <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for prest in prestataires_stars %}
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col hover:-translate-y-1 duration-200">
+                    <div class="h-40 bg-slate-100 relative">
+                        {% if prest.photo1 %}
+                            <img src="{{ prest.photo1.url }}" alt="{{ prest.nom_professionnel }}" class="w-full h-full object-cover">
+                        {% else %}
+                            <div class="w-full h-full flex flex-col items-center justify-center text-slate-400 font-bold bg-gradient-to-tr from-amber-500/5 to-amber-500/20 text-slate-600">
+                                <i class="fa-solid fa-hammer text-3xl mb-2 text-amber-500"></i>
+                                <span>{{ prest.get_metier_display }}</span>
+                            </div>
+                        {% endif %}
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white font-extrabold text-xs px-2.5 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-star"></i> {{ prest.note_moyenne }}
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur-sm text-white font-medium text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">
+                            {{ prest.quartier }}
+                        </span>
+                    </div>
+                    
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base leading-snug line-clamp-1 mb-1">{{ prest.nom_professionnel }}</h3>
+                            <p class="text-xs text-amber-600 font-semibold mb-3">{{ prest.get_metier_display }}</p>
+                            <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-4">{{ prest.description }}</p>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-slate-400 text-[10px] font-medium"><i class="fa-solid fa-comments"></i> {{ prest.total_recommandations }} avis</span>
+                            <a href="{% url 'detail_prestataire' prest.pk %}" class="text-xs font-bold text-slate-800 hover:text-amber-500 flex items-center gap-0.5 transition-colors">
+                                Consulter <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-span-full py-12 text-center bg-white border border-slate-150 rounded-2xl">
+                    <i class="fa-solid fa-spinner text-3xl text-amber-500 mb-3 animate-spin"></i>
+                    <p class="text-slate-500 text-sm">En attente de validation de prestataires par l'administrateur...</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Bannière Créer Fiche -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="bg-gradient-to-r from-amber-500 to-amber-600 rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-lg shadow-amber-500/10">
+            <div class="absolute -right-12 -bottom-12 w-64 h-64 bg-white/5 rounded-full blur-2xl"></div>
+            <div class="max-w-2xl relative z-10">
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-4">Vous êtes prestataire ou artisan à Douala ?</h2>
+                <p class="text-amber-50 text-base leading-relaxed mb-8">
+                    Rejoignez notre réseau dès maintenant, gagnez en visibilité auprès de milliers de clients dans vos quartiers d'activité, et recevez des messages de devis directement sur l'application.
+                </p>
+                {% if user.is_authenticated %}
+                    {% if user.role == 'PRESTATAIRE' %}
+                        <a href="{% url 'ajouter_prestataire' %}" class="px-6 py-3.5 bg-white hover:bg-slate-50 text-amber-700 font-bold rounded-xl shadow-lg transition-transform hover:scale-[1.02] inline-block">
+                            <i class="fa-solid fa-plus-circle mr-2"></i> Ajouter mes services à l'annuaire
+                        </a>
+                    {% else %}
+                        <p class="text-amber-100 text-xs italic font-medium">Vous êtes connecté en tant qu'Habitant. Créez un compte Prestataire pour publier vos fiches.</p>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'inscription' %}" class="px-6 py-3.5 bg-white hover:bg-slate-50 text-amber-700 font-bold rounded-xl shadow-lg transition-transform hover:scale-[1.02] inline-block">
+                        <i class="fa-solid fa-user-plus mr-2"></i> S'inscrire comme prestataire
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

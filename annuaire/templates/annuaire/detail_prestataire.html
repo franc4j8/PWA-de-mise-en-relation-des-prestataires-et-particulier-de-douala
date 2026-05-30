@@ -1,0 +1,181 @@
+{% extends 'annuaire/base.html' %}
+
+{% block title %}{{ prestataire.nom_professionnel }} - DoualaServices{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-16 md:pb-8">
+    
+    <!-- Bouton de retour -->
+    <a href="{% url 'recherche' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-amber-500 transition-colors mb-6">
+        <i class="fa-solid fa-arrow-left"></i> Retour à la recherche
+    </a>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Colonne Principale : Infos & Avis -->
+        <div class="lg:col-span-2 space-y-8">
+            <!-- Fiche Identité -->
+            <div class="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
+                    <div>
+                        <span class="bg-amber-50 text-amber-700 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-amber-200 inline-block mb-3">
+                            {{ prestataire.get_metier_display }}
+                        </span>
+                        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ prestataire.nom_professionnel }}</h1>
+                        <p class="text-slate-500 mt-2 font-medium flex items-center gap-1">
+                            <i class="fa-solid fa-location-dot text-slate-400"></i> Basé à {{ prestataire.quartier }}, Douala
+                        </p>
+                    </div>
+                    
+                    <div class="flex items-center gap-1 bg-amber-50 border border-amber-200/50 px-4 py-2.5 rounded-2xl shadow-sm">
+                        <i class="fa-solid fa-star text-amber-500 text-lg"></i>
+                        <span class="text-xl font-black text-amber-700">{{ prestataire.note_moyenne }}</span>
+                        <span class="text-xs text-amber-600/70 font-semibold">/5</span>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="mt-8 border-t border-slate-100 pt-6">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Description des services</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed whitespace-pre-line">{{ prestataire.description }}</p>
+                </div>
+
+                <!-- Galerie d'images (Max 3) -->
+                {% if prestataire.photo1 or prestataire.photo2 or prestataire.photo3 or prestataire.photo4 or prestataire.photo5 %}
+                    <div class="mt-8 border-t border-slate-100 pt-6">
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Réalisations & Atelier</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            {% if prestataire.photo1 %}
+                                <div class="h-44 rounded-2xl overflow-hidden bg-slate-50 shadow-inner group">
+                                    <img src="{{ prestataire.photo1.url }}" alt="Réalisation 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                </div>
+                            {% endif %}
+                            {% if prestataire.photo2 %}
+                                <div class="h-44 rounded-2xl overflow-hidden bg-slate-50 shadow-inner group">
+                                    <img src="{{ prestataire.photo2.url }}" alt="Réalisation 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                </div>
+                            {% endif %}
+                            {% if prestataire.photo3 %}
+                                <div class="h-44 rounded-2xl overflow-hidden bg-slate-50 shadow-inner group">
+                                    <img src="{{ prestataire.photo3.url }}" alt="Réalisation 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                </div>
+                            {% endif %}
+                            {% if prestataire.photo4 %}
+                                <div class="h-44 rounded-2xl overflow-hidden bg-slate-50 shadow-inner group">
+                                    <img src="{{ prestataire.photo4.url }}" alt="Réalisation 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                </div>
+                            {% endif %}
+                            {% if prestataire.photo5 %}
+                                <div class="h-44 rounded-2xl overflow-hidden bg-slate-50 shadow-inner group">
+                                    <img src="{{ prestataire.photo5.url }}" alt="Réalisation 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Liste des Recommandations / Avis -->
+            <div class="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-sm">
+                <h2 class="text-xl font-bold text-slate-900 tracking-tight mb-6">Avis de la communauté ({{ prestataire.total_recommandations }})</h2>
+                
+                <div class="space-y-5">
+                    {% for av in avis %}
+                        <div class="border border-slate-100 p-5 rounded-2xl bg-slate-50/50">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600 text-sm">
+                                        {{ av.auteur.username|slice:":2"|upper }}
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold text-slate-900">{{ av.auteur.username }}</div>
+                                        <div class="text-[10px] text-slate-400 font-semibold">{{ av.date_creation|date:"d M Y" }}</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-0.5 text-amber-400">
+                                    {% for i in "12345" %}
+                                        <i class="{% if forloop.counter <= av.note %}fa-solid{% else %}fa-regular{% endif %} fa-star text-xs"></i>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <p class="text-slate-600 text-xs leading-relaxed">{{ av.commentaire }}</p>
+                        </div>
+                    {% empty %}
+                        <div class="py-8 text-center text-slate-400">
+                            <i class="fa-regular fa-comment-dots text-3xl mb-2 text-slate-300"></i>
+                            <p class="text-xs">Aucun avis n'a été publié pour le moment. Soyez le premier à émettre une recommandation !</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Colonne Latérale : Contacts & Action de recommandation -->
+        <div class="space-y-8">
+            <!-- Carte Contacts & Messagerie -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg relative overflow-hidden border border-slate-800">
+                <div class="absolute -right-10 -top-10 w-44 h-44 bg-amber-500/10 rounded-full blur-2xl"></div>
+                <h3 class="text-lg font-bold mb-6 relative z-10">Prendre Contact</h3>
+                
+                <div class="space-y-5 relative z-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-amber-500 shadow-inner">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Numéro de Téléphone</span>
+                            <a href="tel:{{ prestataire.contact_telephone }}" class="text-base font-bold hover:text-amber-400 transition-colors">{{ prestataire.contact_telephone }}</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-amber-500 shadow-inner">
+                            <i class="fa-solid fa-map-pin"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Quartier d'intervention</span>
+                            <span class="text-sm font-semibold text-slate-200">{{ prestataire.quartier }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                {% if prestataire.profil != user %}
+                    <div class="mt-8 pt-6 border-t border-slate-800 relative z-10">
+                        <a href="{% url 'messagerie' %}?avec_user={{ prestataire.profil.id }}" class="w-full py-3.5 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold rounded-xl shadow-lg shadow-amber-500/10 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-comment-dots text-lg"></i> Envoyer un message direct
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Formulaire Ajouter Recommandation -->
+            {% if peut_recommander %}
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 tracking-tight mb-4"><i class="fa-solid fa-circle-plus text-amber-500 mr-1.5"></i> Recommander l'artisan</h3>
+                    <p class="text-xs text-slate-500 mb-6 leading-relaxed">Votre avis aidera les autres habitants de Douala à choisir les meilleurs artisans de confiance.</p>
+                    
+                    <form method="POST" action="{% url 'ajouter_recommandation' prestataire.pk %}" class="space-y-4">
+                        {% csrf_token %}
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Note globale</label>
+                            {{ form.note }}
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Votre commentaire</label>
+                            {{ form.commentaire }}
+                        </div>
+                        <button type="submit" class="w-full py-3 text-sm font-bold text-white accent-gradient rounded-xl shadow-md hover:shadow-amber-500/10 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane text-xs"></i> Publier mon avis
+                        </button>
+                    </form>
+                </div>
+            {% elif deja_recommande %}
+                <div class="bg-amber-50/50 border border-amber-200/50 p-6 rounded-3xl text-center">
+                    <i class="fa-solid fa-circle-check text-amber-500 text-3xl mb-2"></i>
+                    <h4 class="font-bold text-amber-900 text-sm">Avis déjà enregistré</h4>
+                    <p class="text-amber-700 text-xs mt-1 leading-relaxed">Vous avez déjà partagé votre recommandation chaleureuse pour ce prestataire. Merci pour votre contribution !</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
